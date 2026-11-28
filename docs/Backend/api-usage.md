@@ -8,7 +8,7 @@ The admin dashboard (`/dashboard/`) is server-rendered Django pages, not part of
 
 1. Start the backend (see the main README) — `python manage.py runserver`. Keep `DEBUG=True`
    in `backend/.env` so OTP responses include `debug_code`.
-2. In Postman: **Import** → choose `docs/MoniCoffee.postman_collection.json`.
+2. In Postman: **Import** → choose `docs/Backend/MoniCoffee.postman_collection.json`.
 3. Open the collection → **Variables** and check:
 
 | Variable | Default | Notes |

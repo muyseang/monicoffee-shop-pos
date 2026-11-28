@@ -12,7 +12,15 @@ android {
         minSdk = 24
         targetSdk = 34
         versionCode = 1
-        versionName = "0.1.0"
+        versionName = "1.0"
+    }
+
+    buildTypes {
+        release {
+            // Signed with the standard Android debug key so the release APK installs directly
+            // for testing and grading; a store release would use the shop's own key instead.
+            signingConfig = signingConfigs.getByName("debug")
+        }
     }
 
     compileOptions {

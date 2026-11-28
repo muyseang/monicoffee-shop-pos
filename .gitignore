@@ -4,3 +4,6 @@ docs/screenshots/
 
 # Local editor and tool configuration (per developer, not shared)
 .claude/
+
+# Android deliverables (kept locally, not shared)
+docs/Android/

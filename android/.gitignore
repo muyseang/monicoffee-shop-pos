@@ -6,3 +6,20 @@ local.properties
 captures/
 .DS_Store
 
+
+# Kotlin compiler daemon / session data (Kotlin 2.x)
+.kotlin/
+
+# Native build output
+.externalNativeBuild/
+.cxx/
+
+# Local editor and tool configuration (per developer, not shared)
+.vscode/
+.claude/
+.fleet/
+
+# Signing keys and local secrets
+*.jks
+*.keystore
+keystore.properties
