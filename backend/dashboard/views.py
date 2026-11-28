@@ -161,7 +161,11 @@ def client_list(request):
     query = request.GET.get("q", "").strip()
     status = request.GET.get("status", "")
 
-    client_qs = User.objects.filter(role=User.Role.CLIENT).order_by("-date_joined")
+    client_qs = (
+        User.objects.filter(role=User.Role.CLIENT)
+        .annotate(order_count=Count("orders"))
+        .order_by("-date_joined")
+    )
 
     if query:
         client_qs = client_qs.filter(Q(first_name__icontains=query) | Q(phone__icontains=query))
