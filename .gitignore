@@ -1,4 +1,6 @@
 docs/screenshots/
+# Android submission documents are shared outside the repository
+docs/Android/
 
 .DS_Store
 
