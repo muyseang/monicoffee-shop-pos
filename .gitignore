@@ -1,3 +1,6 @@
 docs/screenshots/
 
 .DS_Store
+
+# Local editor and tool configuration (per developer, not shared)
+.claude/
