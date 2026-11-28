@@ -49,7 +49,7 @@
               <div class="cell-sub">{{ client.phone }}</div>
             </td>
             <td>{{ client.address|default:"—" }}</td>
-            <td>—</td>
+            <td>{{ client.order_count }}</td>
             <td>{{ client.date_joined|date:"d M Y" }}</td>
             <td>
               {% if client.is_active %}
@@ -81,7 +81,7 @@
     </table>
   </div>
 
-  <p class="note">Clients with order history are deactivated, never deleted. (Order counts will show here once the Orders module is built.)</p>
+  <p class="note">Clients with order history are deactivated, never deleted.</p>
 
   <div id="deactivate-modal" class="modal-overlay" hidden>
     <div class="modal-card">
