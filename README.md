@@ -1,13 +1,3 @@
-# monicoffee-shop-pos
-## Team workflow
-- `main` is always working code. No direct pushes.
-- Branches: feature/backend-<task>, feature/android-<task>
-- Every change goes through a Pull Request reviewed by the other member.
-- Backend lives in /backend, Android in /android.
-
-
------
-
 # Moni Coffee Shop POS
 
 > **Originality claim.** Moni Coffee is a small Phnom Penh coffee shop whose orders, stock counts and payment checks are kept by hand, so a customer can order a drink that has already run out and staff have no single list of what is waiting to be made. This system gives the shop one order queue fed by two doors: an Android app for customers and a POS screen for walk-ins, both deducting from the same per-item stock the moment an order is created. What sets it apart from the tools the shop could use today is that it runs with no paid services at all: customers prove their phone number by texting a code to the shop's own phone (relayed by the Moni SMS Forwarder app), and they pay by scanning the shop's existing bank QR code, with staff confirming the transfer before the order can be accepted.
@@ -128,6 +118,12 @@ Customers sign up and log in by texting a 4-digit code to the shop phone. The **
 ## Module ownership (groups only)
 - Ung Muy Seang owns Backend-Django — individually assessed on it
 - Sang Visal owns Android
+
+## Team workflow
+- `main` is always working code. No direct pushes.
+- Branches: feature/backend-<task>, feature/android-<task>
+- Every change goes through a Pull Request reviewed by the other member.
+- Backend lives in /backend, Android in /android.
 
 ## Boundaries
 - Payment confirmation is a simulation. No payment gateway is connected and no money moves through the system; staff confirm a QR transfer by checking their banking app or the customer's screenshot.
