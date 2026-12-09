@@ -10,11 +10,11 @@
 
 # Moni Coffee Shop POS
 
-> **Originality claim (one paragraph, max 4 sentences).** Who the real user is (Mani coffee), the moment the problem happens, and the ONE thing this system does that nothing they use today does. This paragraph must match the title slide of your video and section 0 of your report.
+> **Originality claim.** Moni Coffee is a small Phnom Penh coffee shop whose orders, stock counts and payment checks are kept by hand, so a customer can order a drink that has already run out and staff have no single list of what is waiting to be made. This system gives the shop one order queue fed by two doors: an Android app for customers and a POS screen for walk-ins, both deducting from the same per-item stock the moment an order is created. What sets it apart from the tools the shop could use today is that it runs with no paid services at all: customers prove their phone number by texting a code to the shop's own phone (relayed by the Moni SMS Forwarder app), and they pay by scanning the shop's existing bank QR code, with staff confirming the transfer before the order can be accepted.
 
 **Graduation Project · FT SD E17 · IT Academy STEP Cambodia**
 Students: Ung Muy Seang · Sang Visal.  Mentor: Mr. Chau Magn
-Scope Memo: <Drive link>   Report: [Drive folder](https://drive.google.com/drive/folders/15Qkef1EwjaHntbcCRpOEuh6NLbMB6bNo)   Trello board: [02 Coffee Shop POS](https://trello.com/b/VhMQZHpy/02-coffee-shop-pos)
+Scope Memo: [Moni Coffee MVP Scope](https://drive.google.com/file/d/1K168TP6gEt5Xwb0kpHYfSgI-o1G1r4Wo/view)   Report: [Drive folder](https://drive.google.com/drive/folders/15Qkef1EwjaHntbcCRpOEuh6NLbMB6bNo)   Trello board: [02 Coffee Shop POS](https://trello.com/b/VhMQZHpy/02-coffee-shop-pos)
 
 ## Stack (frozen at S1 — changes need a written agreement)
 - Backend: Django 5 / Django REST Framework · Database: MySQL 8
@@ -108,23 +108,39 @@ Customers sign up and log in by texting a 4-digit code to the shop phone. The **
 ## MVP status (mirrors the Trello board — every ✅ must have a commit/PR link on its card)
 | # | MVP item (from Scope Memo) | Owner | Status | Evidence (commit / PR) |
 |---|---|---|---|---|
-| 1 | <...> | <name> | ☐ / ⏳ / ✅ | <link> |
-| 2 | <...> | <name> | ☐ | |
+| 1 | Authentication and roles: phone sign-in confirmed by SMS to the shop phone; Super Admin, Staff and Client | Ung Muy Seang (API), Sang Visal (app) | ✅ | [#4](https://github.com/muyseang/monicoffee-shop-pos/pull/4), [#19](https://github.com/muyseang/monicoffee-shop-pos/pull/19), [#23](https://github.com/muyseang/monicoffee-shop-pos/pull/23), [#24](https://github.com/muyseang/monicoffee-shop-pos/pull/24) |
+| 2 | Account management: Owner manages Staff; staff manage clients (deactivate, never delete) | Ung Muy Seang | ✅ | [#5](https://github.com/muyseang/monicoffee-shop-pos/pull/5), [#28](https://github.com/muyseang/monicoffee-shop-pos/pull/28) |
+| 3 | Menu and categories: name, description, image, USD price, availability, display-only options | Ung Muy Seang | ✅ | [#7](https://github.com/muyseang/monicoffee-shop-pos/pull/7), [#12](https://github.com/muyseang/monicoffee-shop-pos/pull/12), [#13](https://github.com/muyseang/monicoffee-shop-pos/pull/13) |
+| 4 | Inventory: per-item stock deducted on order and returned on reject or cancel, restock, "unavailable" switch | Ung Muy Seang | ✅ | [#6](https://github.com/muyseang/monicoffee-shop-pos/pull/6), [#11](https://github.com/muyseang/monicoffee-shop-pos/pull/11) |
+| 5 | Customer ordering (Android): browse, cart, Dine-in or Pickup, place, track, cancel while Pending | Sang Visal | ✅ | [#8](https://github.com/muyseang/monicoffee-shop-pos/pull/8), [#14](https://github.com/muyseang/monicoffee-shop-pos/pull/14), [#15](https://github.com/muyseang/monicoffee-shop-pos/pull/15), [#16](https://github.com/muyseang/monicoffee-shop-pos/pull/16), [#21](https://github.com/muyseang/monicoffee-shop-pos/pull/21) |
+| 6 | Order management (dashboard): accept or reject with a reason, then Preparing, Ready, Completed; search and filter | Ung Muy Seang | ✅ | [#11](https://github.com/muyseang/monicoffee-shop-pos/pull/11), [#20](https://github.com/muyseang/monicoffee-shop-pos/pull/20) |
+| 7 | POS: walk-in orders with an optional customer link and an on-screen receipt | Ung Muy Seang | ✅ | [#11](https://github.com/muyseang/monicoffee-shop-pos/pull/11) |
+| 8 | Payment: Cash or manual QR confirmation, no gateway; app orders are QR only and must be paid before Accept | Ung Muy Seang | ✅ | [#10](https://github.com/muyseang/monicoffee-shop-pos/pull/10), [#17](https://github.com/muyseang/monicoffee-shop-pos/pull/17), [#20](https://github.com/muyseang/monicoffee-shop-pos/pull/20) |
+| 9 | Order status by polling every 15 seconds (app and dashboard) | Ung Muy Seang (dashboard), Sang Visal (app) | ✅ | [#11](https://github.com/muyseang/monicoffee-shop-pos/pull/11), [#16](https://github.com/muyseang/monicoffee-shop-pos/pull/16) |
 
 ## Cut from this project (appears as Future Work in the report)
-- <item> — cut at S1 because <one reason>
+- Docker — cut at S1 (confirmed cut in the Scope Memo) because it is not needed for the MVP: the system is installed directly with the run steps above.
+- Recipe-level (ingredient) inventory — cut at S1 because it was too large for three months; stock is counted per menu item instead.
+- KHR price display (Optional) — cut at feature freeze because the MVP had to be stable first; USD is the only currency.
+- Daily sales summary (Optional, use case UC17) — cut at feature freeze for the same reason.
+- Manager, Cashier and Inventory Admin roles, real-time push, receipt printing, revenue reports, low-stock alerts, multi-branch and real dual-currency payment — out of scope from S1 (Scope Memo, Future Work).
 
 ## Module ownership (groups only)
 - Ung Muy Seang owns Backend-Django — individually assessed on it
 - Sang Visal owns Android
 
 ## Boundaries
-- <e.g. Simulation only. No real money, no real bank identifiers, no real customer data.>
+- Payment confirmation is a simulation. No payment gateway is connected and no money moves through the system; staff confirm a QR transfer by checking their banking app or the customer's screenshot.
+- Demo data only: the seeded menu, accounts and orders are not real customer data.
+- Private-network demo only. Sign-in codes are shown in the app while `DEBUG=True`, and the Forwarder's verify call has no shared secret, so the system must not be exposed to the internet as it is.
+- The backend runs on Django's development server; no production deployment (HTTPS, `DEBUG=False`) was built or tested.
 
 ## AI assistance — declared
 | File / area | Tool | What was generated | What I changed and why I can defend every line |
 |---|---|---|---|
-| <path> | <ChatGPT / Claude / Copilot> | <...> | <...> |
+| Figma design (`Moni coffee.fig`, dashboard and app screens) | Claude | Iterations on existing screens: payment gating on Order Detail, OTP verification QR, OTP-expired screen, Company OTP Number card, order of the MVP screens | Each change was requested and reviewed by the team before it was built in code. |
+| Documentation (Drive: user and installation guides, Test Report, ERD and architecture diagrams, report drafts) | Claude | Admin Dashboard User Guide, Installation & Deployment Guide, Test Report sheet and the end-to-end check script, diagrams drawn from the models, report drafts | The team reviewed every document against the running system; the user guide was corrected to v1.1 after testing showed the QR payment gating. |
+| Backend (`backend/`) and Android (`android/`) source code | — | None: no source code was generated by AI | Written by the module owners; no commit carries an AI co-author line. |
 
 ## Tests
 Backend: `cd backend && python manage.py test` — 84 tests (accounts, menu, orders, payments), last run 28 Nov 2026, all passing. The tests create their own temporary database, so the MySQL user needs permission to create databases.
@@ -134,5 +150,5 @@ Android app: no automated tests; it was tested by hand (41 cases in the Android 
 ## Links
 - Moni SMS Forwarder (shop phone app): [APK](https://drive.google.com/file/d/1GYinhEnKm_JNQE4QqNoiGJ1F3G-Cv0le/view) · [source](https://github.com/muyseang/MoniSmsForwarder)
 - Postman collection: `docs/MoniCoffee.postman_collection.json` (usage notes: `docs/api-usage.md`)
-- ERD: `docs/erd.png` (must match the running schema)
-- Video (view access checked from an incognito window): <link>
+- ERD: [docs/erd.png](docs/erd.png) (checked against the running schema on 28 Nov 2026: all 9 tables and their relationships match; minor fields such as timestamps and image fields are left out)
+- Video: [Video Presentation](https://drive.google.com/file/d/13q3oa-Fc1N4xkfu95v9lv2IdQ9HQfeZp/view) (shared as "anyone with the link can view")
