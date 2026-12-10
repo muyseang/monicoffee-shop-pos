@@ -149,5 +149,6 @@ Android app: no automated tests; it was tested by hand (41 cases in the Android 
 ## Links
 - Moni SMS Forwarder (shop phone app): [APK](https://drive.google.com/file/d/1GYinhEnKm_JNQE4QqNoiGJ1F3G-Cv0le/view) · [source](https://github.com/muyseang/MoniSmsForwarder)
 - Postman collection: `docs/MoniCoffee.postman_collection.json` (usage notes: `docs/api-usage.md`)
+- MySQL schema export: [docs/database/schema.sql](docs/database/schema.sql) (structure only, no data; exported from the migrated `coffee_pos` database on 9 Dec 2026. The database itself is built by `python manage.py migrate`.)
 - ERD: [docs/erd.png](docs/erd.png) (checked against the running schema on 28 Nov 2026: all 9 tables and their relationships match; minor fields such as timestamps and image fields are left out)
 - Video: [Video Presentation](https://drive.google.com/file/d/13q3oa-Fc1N4xkfu95v9lv2IdQ9HQfeZp/view) (shared as "anyone with the link can view")
